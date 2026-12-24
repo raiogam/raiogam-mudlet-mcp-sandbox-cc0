@@ -1,0 +1,8 @@
+{
+    "O3DE": {
+        "OpenCryBridge": {
+            "RuntimeDirectory": "@gemroot:OpenCryBridge@/Managed/bin/runtime",
+            "ScriptPath": "@projectroot@/Scripts/CSharp"
+        }
+    }
+}

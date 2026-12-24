@@ -1,0 +1,401 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# requested | real header | license | vcpkg port | Debian/Ubuntu package | note
+#
+# "real header" is empty when it equals the requested name, and "-" when no such C or C++ header
+# exists. Sections set the kind:
+#   std     ISO C, always available             posix   POSIX or Unix system header
+#   win     Windows SDK                         open    open-source library, permissive or weak copyleft
+#   gpl     open source, GPL or AGPL: linking it changes the terms of a game that ships it
+#   vendor  closed or registration-only SDK: detected if you already have it, never fetched
+#   none    a program, protocol or non-C project: the note says how to reach it instead
+
+[std]
+assert.h
+complex.h
+ctype.h
+errno.h
+fenv.h
+float.h
+inttypes.h
+iso646.h
+limits.h
+locale.h
+math.h
+setjmp.h
+signal.h
+stdalign.h
+stdarg.h
+stdatomic.h
+stdbool.h
+stddef.h
+stdint.h
+stdio.h
+stdlib.h
+stdnoreturn.h
+string.h
+tgmath.h
+threads.h
+time.h
+uchar.h
+wchar.h
+wctype.h
+
+[posix]
+aio.h
+alloca.h
+argp.h
+arpa/inet.h
+cpio.h
+dirent.h
+dlfcn.h
+fcntl.h
+fmtmsg.h
+fnmatch.h
+ftw.h
+getopt.h
+glob.h
+grp.h
+iconv.h
+langinfo.h
+libgen.h
+malloc.h
+memory.h
+monetary.h
+mqueue.h
+ndbm.h | | GPL-3.0 | | libgdbm-compat-dev | provided on Linux by GDBM
+net/if.h
+netdb.h
+netinet/in.h
+netinet/tcp.h
+nl_types.h
+poll.h
+pthread.h
+pwd.h
+regex.h
+sched.h
+search.h
+semaphore.h
+spawn.h
+strings.h
+stropts.h | | | | | removed from glibc 2.30 and later
+sys/ipc.h
+sys/mman.h
+sys/msg.h
+sys/resource.h
+sys/select.h
+sys/sem.h
+sys/shm.h
+sys/socket.h
+sys/stat.h
+sys/statvfs.h
+sys/time.h
+sys/times.h
+sys/types.h
+sys/uio.h
+sys/un.h
+sys/utsname.h
+sys/wait.h
+syslog.h
+tar.h
+termios.h
+trace.h | | | | | POSIX tracing, not implemented by Linux
+ulimit.h
+unistd.h
+utime.h
+utmpx.h
+wordexp.h
+tcp/ip.h | netinet/ip.h | | | | IP header; TCP is netinet/tcp.h
+
+[win]
+windows.h
+windef.h
+winbase.h
+winuser.h
+wingdi.h
+winsock2.h
+ws2tcpip.h
+shlobj.h
+shellapi.h
+commdlg.h
+mmsystem.h
+rpc.h
+zmouse.h
+xinput.h
+dsound.h
+audioclient.h
+d3d9.h
+d3d11.h
+dxgi.h
+dos.h | | | | | DOS and old Windows compilers only
+
+[open]
+# Data formats
+yaml.h | | MIT | libyaml | libyaml-dev
+expat.h | | MIT | expat | libexpat1-dev
+libxml/xml.h | libxml/parser.h | MIT | libxml2 | libxml2-dev
+cbor.h | | MIT | libcbor | libcbor-dev
+msgpack.h | | BSL-1.0 | msgpack-c | libmsgpack-dev
+protobuf-c.h | protobuf-c/protobuf-c.h | BSD-2-Clause | protobuf-c | libprotobuf-c-dev
+avro.h | | Apache-2.0 | avro-c | libavro-dev
+bson.h | bson/bson.h | Apache-2.0 | libbson | libbson-dev
+json-c/json.h | | MIT | json-c | libjson-c-dev
+sqlite3.h | | blessing | sqlite3 | libsqlite3-dev
+# Text
+unicode/utypes.h | | Unicode-3.0 | icu | libicu-dev
+pcre.h | pcre2.h | BSD-3-Clause | pcre2 | libpcre2-dev | PCRE2 replaces the retired PCRE
+uuid/uuid.h | | BSD-3-Clause | libuuid | uuid-dev
+harfbuzz/hb.h | hb.h | MIT | harfbuzz | libharfbuzz-dev
+freetype/ft2build.h | ft2build.h | FTL | freetype | libfreetype-dev
+# Audio
+opus.h | opus/opus.h | BSD-3-Clause | opus | libopus-dev
+vorbis/codec.h | | BSD-3-Clause | libvorbis | libvorbis-dev
+flac.h | FLAC/all.h | BSD-3-Clause | libflac | libflac-dev
+mpg123.h | | LGPL-2.1 | mpg123 | libmpg123-dev
+alsa/asoundlib.h | | LGPL-2.1 | alsa | libasound2-dev
+pulse/simple.h | | LGPL-2.1 | | libpulse-dev
+al.h | AL/al.h | LGPL-2.0 | openal-soft | libopenal-dev
+alc.h | AL/alc.h | LGPL-2.0 | openal-soft | libopenal-dev
+opensl/sl.h | SLES/OpenSLES.h | Khronos | | | part of the Android NDK
+sndfile.h | | LGPL-2.1 | libsndfile | libsndfile1-dev
+samplerate.h | | BSD-2-Clause | libsamplerate | libsamplerate0-dev
+soundtouch/SoundTouch.h | | LGPL-2.1 | soundtouch | libsoundtouch-dev
+ladspa.h | | LGPL-2.1 | | ladspa-sdk
+lv2/lv2plug.in/ns/lv2core/lv2.h | lv2/core/lv2.h | ISC | lv2 | lv2-dev
+jack/jack.h | | LGPL-2.1 | jack2 | libjack-jackd2-dev
+portaudio.h | | MIT | portaudio | portaudio19-dev
+gsm.h | gsm/gsm.h | ISC | libgsm | libgsm1-dev
+speex/speex.h | | BSD-3-Clause | speex | libspeex-dev
+codec2.h | codec2/codec2.h | LGPL-2.1 | | libcodec2-dev
+# Video and images
+avcodec.h | libavcodec/avcodec.h | LGPL-2.1 | ffmpeg | libavcodec-dev | some build options make it GPL
+avformat.h | libavformat/avformat.h | LGPL-2.1 | ffmpeg | libavformat-dev | some build options make it GPL
+swscale.h | libswscale/swscale.h | LGPL-2.1 | ffmpeg | libswscale-dev | some build options make it GPL
+stb_image.h | | MIT | stb | libstb-dev
+stb_image_write.h | | MIT | stb | libstb-dev
+png.h | | libpng-2.0 | libpng | libpng-dev
+jpeglib.h | | IJG | libjpeg-turbo | libjpeg-dev
+tiff.h | | libtiff | tiff | libtiff-dev
+leptonica/allheaders.h | | BSD-2-Clause | leptonica | libleptonica-dev
+tesseract/capi.h | | Apache-2.0 | tesseract | libtesseract-dev
+libraw/libraw.h | | LGPL-2.1 | libraw | libraw-dev
+libvips/header.h | vips/vips.h | LGPL-2.1 | libvips | libvips-dev
+gd.h | | GD | libgd | libgd-dev
+cairo.h | cairo/cairo.h | LGPL-2.1 | cairo | libcairo2-dev
+cairo-pdf.h | cairo/cairo-pdf.h | LGPL-2.1 | cairo | libcairo2-dev
+ImageMagick/magick.h | MagickWand/MagickWand.h | ImageMagick | imagemagick | libmagickwand-dev
+opencv2/core.h | opencv2/core.hpp | Apache-2.0 | opencv4 | libopencv-dev
+opencv2/imgproc.h | opencv2/imgproc.hpp | Apache-2.0 | opencv4 | libopencv-dev
+opencv2/highgui.h | opencv2/highgui.hpp | Apache-2.0 | opencv4 | libopencv-dev
+podofo.h | podofo/podofo.h | LGPL-2.0 | podofo | libpodofo-dev
+cups/cups.h | | Apache-2.0 | | libcups2-dev
+# Graphics, windows, interface
+GL/gl.h | | MIT | opengl | libgl-dev
+opengl/gl.h | GL/gl.h | MIT | opengl | libgl-dev
+GL/glu.h | | SGI-B-2.0 | glu | libglu1-mesa-dev
+GL/glext.h | | MIT | opengl-registry | libgl-dev
+vulkan/vulkan.h | | Apache-2.0 | vulkan-headers | libvulkan-dev
+opencl.h | CL/cl.h | Apache-2.0 | opencl | opencl-headers
+opencl/cl.h | CL/cl.h | Apache-2.0 | opencl | opencl-headers
+X11/Xlib.h | | MIT | libx11 | libx11-dev
+glib.h | | LGPL-2.1 | glib | libglib2.0-dev
+gtk/gtk.h | | LGPL-2.1 | gtk | libgtk-4-dev
+SDL2/SDL.h | | Zlib | sdl2 | libsdl2-dev
+GLFW/glfw3.h | | Zlib | glfw3 | libglfw3-dev
+imgui.h | | MIT | imgui | libimgui-dev | O3DE has an ImGui Gem
+imgui_impl_win32.h | | MIT | imgui | libimgui-dev
+imgui_impl_opengl3.h | | MIT | imgui | libimgui-dev
+nuklear.h | | MIT | nuklear |
+# Physics, robotics, assets
+box2d/box2d.h | | MIT | box2d | libbox2d-dev
+bullet/btBulletCollisionCommon.h | btBulletCollisionCommon.h | Zlib | bullet3 | libbullet-dev
+bullet/btBulletDynamicsCommon.h | btBulletDynamicsCommon.h | Zlib | bullet3 | libbullet-dev
+ode/ode.h | | BSD-3-Clause | ode | libode-dev
+chipmunk/chipmunk.h | | MIT | chipmunk | chipmunk-dev
+mujoco/mjdata.h | | Apache-2.0 | mujoco |
+gazebo/gazebo.h | gz/sim/Server.hh | Apache-2.0 | | | Gazebo Classic is retired; O3DE has ROS 2 Gems
+ros/ros.h | rclcpp/rclcpp.hpp | Apache-2.0 | | | ROS 2 replaces ROS 1; O3DE has a ROS 2 Gem
+ompl/base/StateSpace.h | | BSD-3-Clause | ompl | libompl-dev
+assimp/Importer.h | assimp/Importer.hpp | BSD-3-Clause | assimp | libassimp-dev
+assimp/scene.h | | BSD-3-Clause | assimp | libassimp-dev
+assimp/assimp.h | assimp/cimport.h | BSD-3-Clause | assimp | libassimp-dev
+lib3mf.h | | BSD-2-Clause | lib3mf | lib3mf-dev
+physfs.h | | Zlib | physfs | libphysfs-dev
+physicsfs.h | physfs.h | Zlib | physfs | libphysfs-dev | same library as physfs.h
+# Scripting
+lua.h | | MIT | lua | liblua5.4-dev | O3DE already embeds Lua
+lualib.h | | MIT | lua | liblua5.4-dev
+lauxlib.h | | MIT | lua | liblua5.4-dev
+python.h | Python.h | PSF-2.0 | python3 | python3-dev | O3DE already embeds Python
+mono/metadata/assembly.h | | MIT | | libmono-2.0-dev | this Gem hosts modern .NET instead
+# Compression, network, security
+zlib.h | | Zlib | zlib | zlib1g-dev
+miniz.h | | MIT | miniz | libminiz-dev
+archive.h | | BSD-2-Clause | libarchive | libarchive-dev
+curl/curl.h | | curl | curl | libcurl4-openssl-dev
+openssl/ssl.h | | Apache-2.0 | openssl | libssl-dev
+net/enet.h | enet/enet.h | MIT | enet | libenet-dev
+secp256k1.h | | MIT | secp256k1 | libsecp256k1-dev
+ed25519.h | sodium.h | ISC | libsodium | libsodium-dev | libsodium provides Ed25519
+sofia-sip/sip.h | | LGPL-2.1 | | libsofia-sip-ua-dev
+bitcoin/block.h | | MIT | | | Bitcoin Core source tree, not an installed library
+# Maps, science, medicine
+gdal.h | | MIT | gdal | libgdal-dev
+ogr_api.h | | MIT | gdal | libgdal-dev
+proj_api.h | proj.h | MIT | proj | libproj-dev | proj_api.h was removed in PROJ 8
+geos_c.h | | LGPL-2.1 | geos | libgeos-dev
+liblas/capi/liblas.h | | BSD-3-Clause | liblas | liblas-c-dev | PDAL is the maintained successor
+shapefil.h | | MIT | shapelib | libshp-dev
+mapserver.h | mapserver/mapserver.h | MIT | | libmapserver-dev
+sosi.h | | MIT | | | FYBA
+dcmtk/dcmdata/dctk.h | | BSD-3-Clause | dcmtk | libdcmtk-dev
+itkImage.h | | Apache-2.0 | itk | libinsighttoolkit5-dev
+vtk.h | vtkVersion.h | BSD-3-Clause | vtk | libvtk9-dev
+openslide.h | openslide/openslide.h | LGPL-2.1 | openslide | libopenslide-dev
+htslib/sam.h | | MIT | htslib | libhts-dev | also reads BAM
+bam.h | htslib/sam.h | MIT | htslib | libhts-dev
+vcf.h | htslib/vcf.h | MIT | htslib | libhts-dev
+fasta.h | htslib/faidx.h | MIT | htslib | libhts-dev
+gromacs/trajectory.h | gromacs/trajectory/trajectoryframe.h | LGPL-2.1 | | libgromacs-dev
+SoapySDR/Device.h | | BSL-1.0 | | libsoapysdr-dev
+# Machine learning and quantum
+tensorflow/c/c_api.h | | Apache-2.0 | |
+onnxruntime_c_api.h | | MIT | onnxruntime | libonnxruntime-dev
+tvm/runtime/c_runtime_api.h | | Apache-2.0 | |
+libtorch/torch.h | torch/torch.h | BSD-3-Clause | libtorch | libtorch-dev
+mxnet/c_api.h | | Apache-2.0 | | | the project is retired
+QuEST.h | quest.h | MIT | |
+# Embedded and industrial
+freertos/FreeRTOS.h | FreeRTOS.h | MIT | |
+freertos/task.h | task.h | MIT | |
+freertos/queue.h | queue.h | MIT | |
+freertos/semphr.h | semphr.h | MIT | |
+rtems.h | | BSD-2-Clause | |
+zephyr/kernel.h | | Apache-2.0 | |
+contiki.h | | BSD-3-Clause | |
+ucos_ii.h | | Apache-2.0 | |
+xenomai/rtdm.h | rtdm/rtdm.h | LGPL-2.1 | | libxenomai-dev
+dnp3.h | opendnp3/DNP3Manager.h | Apache-2.0 | | | archived upstream
+mbmaster.h | modbus/modbus.h | LGPL-2.1 | libmodbus | libmodbus-dev | libmodbus covers the master role
+mb_slave.h | modbus/modbus.h | LGPL-2.1 | libmodbus | libmodbus-dev | libmodbus covers the slave role
+modbus_solar.h | modbus/modbus.h | LGPL-2.1 | libmodbus | libmodbus-dev | SunSpec registers over Modbus
+opcua.h | open62541/server.h | MPL-2.0 | open62541 | libopen62541-dev
+csp/csp.h | | MIT | |
+libsgp4/sgp4.h | SGP4.h | Apache-2.0 | |
+energyplus/api.h | EnergyPlus/api/runtime.h | BSD-3-Clause | |
+# Systems
+fuse.h | fuse3/fuse.h | LGPL-2.1 | libfuse | libfuse3-dev
+libvirt/libvirt.h | | LGPL-2.1 | libvirt | libvirt-dev
+xen/xen.h | | MIT | | libxen-dev
+libsolv/solver.h | solv/solver.h | BSD-3-Clause | | libsolv-dev
+ostree.h | ostree-1/ostree.h | LGPL-2.0 | | libostree-dev
+snapd-glib.h | snapd-glib/snapd-glib.h | LGPL-2.0 | | libsnapd-glib-dev
+flatpak.h | flatpak/flatpak.h | LGPL-2.1 | | libflatpak-dev
+libpaper.h | paper.h | LGPL-2.1 | | libpaper-dev
+# Consoles, from community toolchains
+ogc/gx.h | | Zlib | | | devkitPro libogc: GameCube and Wii
+nds.h | | Zlib | | | devkitPro libnds: Nintendo DS
+3ds.h | | Zlib | | | devkitPro libctru: Nintendo 3DS
+switch.h | | ISC | | | devkitPro libnx: Nintendo Switch homebrew
+libdragon.h | | Unlicense | | | Nintendo 64
+ps2sdk.h | kernel.h | AFL-2.0 | | | ps2dev: PlayStation 2
+z88dk.h | | Clarified Artistic | | | Z80 machines
+nova/nova.h | libnova/libnova.h | LGPL-2.0 | | libnova-dev
+freeswitch.h | switch.h | MPL-1.1 | | | MPL
+zfs.h | libzfs.h | CDDL-1.0 | | libzfslinux-dev | CDDL
+immintrin.h | | | | | compiler intrinsics, x86 only
+
+[gpl]
+ao/ao.h | | GPL-2.0 | | libao-dev
+rubberband/RubberBandStretcher.h | | GPL-2.0 | rubberband | librubberband-dev
+gnuradio/fft/fft.h | | GPL-3.0 | | gnuradio-dev
+gnss-sdr.h | - | GPL-3.0 | | gnss-sdr | a program; it streams results over UDP
+gpredict.h | - | GPL-2.0 | | gpredict | a program; it has a TCP control port
+pHash.h | | GPL-3.0 | | libphash0-dev
+ch.h | | GPL-3.0 | | | ChibiOS/RT
+rtai.h | | GPL-2.0 | |
+libiec61850.h | iec61850_client.h | GPL-3.0 | |
+lib60870.h | cs104_connection.h | GPL-3.0 | |
+ethercat.h | | GPL-2.0 | | | SOEM
+profinet.h | pnet_api.h | GPL-3.0 | | | p-net
+gbdk.h | gb/gb.h | GPL-2.0 | | | GBDK-2020, with a linking exception
+qemu/qemu-common.h | qemu-plugin.h | GPL-2.0 | | | QEMU has no library; its plugin header is public
+ntfs-3g/ntfs.h | ntfs-3g/volume.h | GPL-2.0 | | ntfs-3g-dev
+ext2fs/ext2fs.h | | GPL-2.0 | | libext2fs-dev
+asterisk.h | | GPL-2.0 | | asterisk-dev
+ortp/ortp.h | | AGPL-3.0 | | libortp-dev
+poppler.h | poppler/cpp/poppler-document.h | GPL-2.0 | poppler | libpoppler-cpp-dev
+mupdf/fitz.h | | AGPL-3.0 | libmupdf | libmupdf-dev
+rpm/rpmlib.h | | GPL-2.0 | | librpm-dev
+dpkg/dpkg.h | | GPL-2.0 | | libdpkg-dev
+dcraw.h | libraw/libraw.h | GPL-2.0 | libraw | libraw-dev | dcraw is one C file; LibRaw is its library form
+openscad.h | - | GPL-2.0 | | openscad | a program: call it and import the STL or 3MF result
+
+[vendor]
+FMOD/fmod.h | fmod.h | proprietary | | | O3DE has a MiniAudio Gem as an open choice
+cuda_runtime.h | | proprietary | | | OpenCL and Vulkan compute are open
+vxworks.h | vxWorks.h | proprietary | |
+vmware.h | - | proprietary | | | open-vm-tools covers the guest side
+psxsdk.h | - | mixed | | | use PSn00bSDK (MPL-2.0)
+libultra.h | ultra64.h | proprietary | | | use libdragon
+
+[none]
+hstl.h | - | | | | STL files: import through Assimp
+gcode.h | - | | | | a text format, one command per line
+sdlang.h | - | | | | a text format
+ilbc.h | - | BSD-3-Clause | | | part of the WebRTC source tree
+vbox.h | - | GPL-3.0 | | | VirtualBox offers a web service and COM interface
+darknet.h | - | public domain | | | source tree only; ONNX Runtime is packaged
+satnogs.h | - | AGPL-3.0 | | | REST API
+libgreenstar.h | - | | | | no public project found
+sunspec.h | - | | | | register maps read over Modbus
+openadr.h | - | | | | XML or JSON over HTTPS
+plc.h | - | | | | IEC 61131-3: use Modbus or OPC UA
+scada.h | - | | | | a kind of system: use OPC UA, Modbus or DNP3
+projectq.h | - | Apache-2.0 | | | a Python package
+cirq.h | - | Apache-2.0 | | | a Python package
+qiskit/qasm.h | - | Apache-2.0 | | | OpenQASM is a text format
+qsharp.h | - | MIT | | | a language with a Python package
+monero/crypto.h | - | BSD-3-Clause | | | JSON-RPC to a wallet daemon
+web3.h | - | | | | JSON-RPC to an Ethereum node
+solana.h | - | Apache-2.0 | | | JSON-RPC to a node
+ripple/ledger.h | - | ISC | | | JSON-RPC or WebSocket to rippled
+hyperledger/fabric.h | - | Apache-2.0 | | | gRPC gateway
+BlockEmulator.h | - | | | | a research program in Go
+GeoChain.h | - | | | | no public C interface found
+NeuChain.h | - | | | | a research program
+OpenSimulator.h | - | BSD-3-Clause | | | C# server: use the libremetaverse NuGet package
+Aurora-Sim.h | - | BSD-3-Clause | | | C# OpenSimulator fork
+Halcyon.h | - | BSD-3-Clause | | | C# OpenSimulator fork
+libopenmetaverse.h | - | BSD-3-Clause | | | C#: reference it from a script project
+libremetaverse.h | - | BSD-3-Clause | | | C#: NuGet package LibreMetaverse
+VOS.h | - | | | | no public C interface found
+PyOGP.h | - | Apache-2.0 | | | a Python package
+Corrade.h | - | | | | HTTP and MQTT interface; the C++ library of this name is unrelated
+XMPP.h | strophe.h | MIT | | libstrophe-dev | libstrophe is a C client for XMPP
+Subway.h | - | GPL-3.0 | | | a chat program: speak XMPP or IRC to it
+Empathy.h | - | GPL-2.0 | | | a chat program: speak XMPP or IRC to it
+Instantbird.h | - | MPL-2.0 | | | a chat program: speak XMPP or IRC to it
+Matrioshka.h | - | | | | no public C interface found
+irc.h | libircclient.h | LGPL-3.0 | | libircclient-dev | a line-based text protocol
+bbs.h | - | | | | Telnet or SSH with ANSI text
+tor.h | - | BSD-3-Clause | | tor | SOCKS5 on 9050 and a control port on 9051
+Tor/Browser.h | - | MPL-2.0 | | | a program
+i2p.h | - | BSD-3-Clause | | i2pd | SAM bridge on port 7656
+Freenet.h | - | | | | FCP on port 9481
+ZeroNet.h | - | GPL-3.0 | | | WebSocket on port 43110
+GNUnet.h | gnunet/gnunet_util_lib.h | AGPL-3.0 | | libgnunet-dev
+Tribler.h | - | GPL-3.0 | | | local REST API
+Riffle.h | - | | | | a research design
+Ahmia.h | - | | | | a web search site
+OnionScan.h | - | | | | a command-line program
+TorBot.h | - | GPL-3.0 | | | a command-line program
+MISP.h | - | AGPL-3.0 | | | REST API
+yacy.h | - | GPL-2.0 | | | HTTP API on port 8090
+Spectre.h | - | | | | several unrelated projects use this name
+Phantom.h | - | | | | several unrelated projects use this name
+Coral.h | - | | | | several unrelated projects use this name
+IPFS.h | - | MIT | | | Kubo HTTP API on port 5001
+LBRY.h | - | MIT | | | JSON-RPC on port 5279
+openclaw.h | - | | | | no C interface; use its own network interface
+protocol.h | - | | | | not one specific header

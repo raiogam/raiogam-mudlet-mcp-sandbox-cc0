@@ -1,0 +1,5 @@
+External/
+bin/
+obj/
+build/
+__pycache__/

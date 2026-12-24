@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Needs the libraries that Scripts/import_sbox.py fetches and builds. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Sandbox</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <SboxEngine>$(MSBuildThisFileDirectory)../../External/sbox/engine</SboxEngine>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../OpenCry.Managed/OpenCry.Managed.csproj" />
+    <ProjectReference Include="$(SboxEngine)/Sandbox.System/Sandbox.System.csproj" />
+    <ProjectReference Include="$(SboxEngine)/Sandbox.Layout/Sandbox.Layout.csproj" />
+    <ProjectReference Include="$(SboxEngine)/Sandbox.Navigation/Sandbox.Navigation.csproj" />
+  </ItemGroup>
+</Project>

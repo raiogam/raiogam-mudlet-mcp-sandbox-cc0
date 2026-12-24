@@ -1,0 +1,21 @@
+{
+    "gem_name": "OpenCryBridge",
+    "version": "0.1.0",
+    "display_name": "OpenCry Bridge (C# and s&box libraries)",
+    "license": "Apache-2.0 OR MIT",
+    "license_url": "https://opensource.org/licenses/MIT",
+    "origin": "OpenCryBridge contributors",
+    "origin_url": "",
+    "type": "Code",
+    "summary": "C# scripting with hot reload for O3DE, joined to the MIT-licensed s&box libraries through O3DE's CryCommon layer. No Source 2 and no closed packages.",
+    "canonical_tags": ["Gem"],
+    "user_tags": ["Scripting", "CSharp", "sbox", "Interop"],
+    "platforms": ["Linux", "Windows"],
+    "icon_path": "",
+    "requirements": "The .NET 10 SDK. Run Scripts/setup.py once before building.",
+    "documentation_url": "",
+    "dependencies": [],
+    "repo_uri": "",
+    "compatible_engines": [],
+    "engine_api_dependencies": []
+}
